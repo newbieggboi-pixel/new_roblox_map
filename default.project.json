@@ -5,18 +5,18 @@
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "Modules": {
-        "$path": "src/ReplicatedStorage/Modules"
+        "$path": "/ReplicatedStorage/Modules"
       }
     },
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "$path": "src/ServerScriptService"
+      "$path": "ServerScriptService"
     },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
-        "$path": "src/StarterPlayer/StarterPlayerScripts"
+        "$path": "/StarterPlayer/StarterPlayerScripts"
       }
     }
   }
