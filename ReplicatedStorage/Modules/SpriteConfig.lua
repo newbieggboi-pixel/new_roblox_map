@@ -13,7 +13,7 @@ export type FacingDirection = "right" | "left"
 export type FrameStateName = "IDLE" | "WINDUP" | "STRIKE" | "FOLLOW_THROUGH" | "DASH"
 local SpriteConfig = {}
 -- รหัสภาพ Master Sprite Sheet แบบพื้นหลังโปร่งใส (1024x1024 · ตาราง 4x4)
-SpriteConfig.MasterSheetId = "rbxassetid://123024748093506"
+SpriteConfig.MasterSheetId = "rbxassetid://75482847292782"
 -- พิกัดตัดเฟรมพอดีช่อง 256x256 บนแผ่น 1024x1024 (4 แถว x 4 คอลัมน์)
 SpriteConfig.StartX = 0
 SpriteConfig.StartY = 0
