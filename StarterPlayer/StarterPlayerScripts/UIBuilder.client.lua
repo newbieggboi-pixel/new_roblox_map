@@ -2279,7 +2279,7 @@ local function renderModal()
 						TextSize = 12,
 						Color = THEME.TextMuted,
 					})
-					local setStatus = GearConfig.GetHeroSetStatus(heroId, CurrentProfile.GearInventory)
+					local hStatus = GearConfig.GetHeroSetStatus and GearConfig.GetHeroSetStatus(heroId, CurrentProfile.GearInventory) or {}
 					local eqCount = 0
 					for _ in pairs(setStatus.SlotMap) do
 						eqCount += 1
@@ -2407,7 +2407,7 @@ local function renderModal()
 						TextSize = 11,
 						Color = HeroConfig.RarityInfo[def.Rarity].Color,
 					})
-					local hStatus = GearConfig.GetHeroSetStatus(heroId, CurrentProfile.GearInventory)
+					local setStatus = GearConfig.GetHeroSetStatus and GearConfig.GetHeroSetStatus(heroId, CurrentProfile.GearInventory) or {}
 					local cnt = 0
 					for _ in pairs(hStatus.SlotMap) do cnt += 1 end
 					createText(hChip, {
@@ -2923,7 +2923,7 @@ local function renderModal()
 			local tpl = GearConfig.GetTemplate(gear.TemplateId)
 			if tpl and (BagSlotFilter == "All" or tpl.Slot == BagSlotFilter) then
 				local rInfo = GearConfig.RarityInfo[tpl.Rarity]
-				local setInfo = GearConfig.Sets[tpl.SetId]
+				local setInfo = (GearConfig.Sets and tpl and tpl.SetId) and GearConfig.Sets[tpl.SetId] or nil
 				local dupCnt = GearConfig.CountDuplicates(gear, CurrentProfile.GearInventory)
 				local eqHero = gear.EquippedHeroId and HeroConfig.GetHero(gear.EquippedHeroId)
 				local lv = gear.Level or 0
@@ -3136,7 +3136,7 @@ local function renderModal()
 		ticket1.Size = UDim2.fromOffset(24, 24)
 		ticket1.Position = UDim2.new(0, 10, 0.5, -12)
 		ticket1.BackgroundTransparency = 1
-		ticket1.Image = GearConfig.ItemSheetId
+		Ticket1.Image = GearConfig.ItemSheetId or ""
 		ticket1.ImageRectOffset = GearConfig.TicketIcon.Offset
 		ticket1.ImageRectSize = GearConfig.TicketIcon.Size
 		ticket1.ScaleType = Enum.ScaleType.Fit
