@@ -2,7 +2,7 @@
 --[[
 	StarterPlayer/StarterPlayerScripts/UIBuilder.client.lua
 	สร้างอินเทอร์เฟซ 2D ScreenGui ธีม Modern Dark-Obsidian (#0B0E17) & Champagne-Gold (#E6C786) 100%
-	- ผูก UIKitAtlas = "rbxassetid://140548545599259" (Normalized 1024x576 ImageRectOffset/ImageRectSize + ScaleType.Slice)
+	- ผูก UIKitAtlas = "rbxassetid://138819673915853" (Normalized 1024x576 ImageRectOffset/ImageRectSize + ScaleType.Slice)
 	- Tactile Spring Button Bounce (0.90x -> 1.09x -> 1.00x), Modal Pop-in (0.80 -> 1.04 -> 1.00) + 55ms Stagger
 	- Periodic 3.2s Champagne-Gold Diagonal Sheen Sweep & Cosmic Orbital Ring Rotations
 	- ปุ่ม Speaker Mute/Unmute ด้านล่างแถบเมนูซ้าย เชื่อมตรงกับ SoundManager.client.lua (_G.AnimePixelSound)
