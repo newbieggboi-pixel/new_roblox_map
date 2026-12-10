@@ -2,7 +2,7 @@
 --[[
 	StarterPlayer/StarterPlayerScripts/UIBuilder.client.lua
 	สร้างอินเทอร์เฟซ 2D ScreenGui ธีม Modern Dark-Obsidian (#0B0E17) & Champagne-Gold (#E6C786) 100%
-	- ผูก UIKitAtlas = "rbxassetid://138819673915853" (Normalized 1024x576 ImageRectOffset/ImageRectSize + ScaleType.Fit / 9-Slice)
+	- ผูก UIKitAtlas = "rbxassetid://140520815633360" (Normalized 1024x576 ImageRectOffset/ImageRectSize + ScaleType.Fit / 9-Slice)
 	- ครบทั้ง 6 หมวดของ UI Asset Kit: Frames & Modals, Mode Selection Cards, Special Buttons & 5 Utility Icons,
 	  Health Bars & Boss HUD & Wave Gauge, 6 Role Diamond Badges & 5 Element Orbs, Currency Pills & 6 Gold Item Slots
 	- Edge-to-Edge Fullscreen (IgnoreGuiInset = true, #0B0E17 background, 96px top-left Roblox menu clearance)
