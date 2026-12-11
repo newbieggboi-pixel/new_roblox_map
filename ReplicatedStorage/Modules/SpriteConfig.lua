@@ -2,10 +2,10 @@
 --[[
 	ReplicatedStorage/Modules/SpriteConfig.lua
 	4x5 Pixel Art Sprite & VFX Sheet Configuration (1536x1024 · Cell Size 307x256)
-	- Character Sheet 1 (rbxassetid://132408375932846): Row 0 Itadori, Row 1 Sukuna, Row 2 Sasuke, Row 3 Killua
-	- VFX Sheet 1       (rbxassetid://130353461805912): Row 0 Red Cursed, Row 1 Green Wind/Cleave, Row 2 Purple Chidori, Row 3 Blue Water/Lightning
-	- Character Sheet 2 (rbxassetid://131208394857211): Row 0 Lelouch, Row 1 Kizaru, Row 2 Goku SSJ3, Row 3 Vegeta
-	- VFX Sheet 2       (rbxassetid://133108425916023): Row 0 Dark Purple Geass, Row 1 Sacred Light, Row 2 SSJ Golden Dragon, Row 3 Galick Gun / Purple Crystal
+	- Character Sheet 1 (rbxassetid://77921201547220): Row 0 Itadori, Row 1 Sukuna, Row 2 Sasuke, Row 3 Killua
+	- VFX Sheet 1       (rbxassetid://116703583720020): Row 0 Red Cursed, Row 1 Green Wind/Cleave, Row 2 Purple Chidori, Row 3 Blue Water/Lightning
+	- Character Sheet 2 (rbxassetid://137947513969954): Row 0 Lelouch, Row 1 Kizaru, Row 2 Goku SSJ3, Row 3 Vegeta
+	- VFX Sheet 2       (rbxassetid://77456644629224): Row 0 Dark Purple Geass, Row 1 Sacred Light, Row 2 SSJ Golden Dragon, Row 3 Galick Gun / Purple Crystal
 	- Columns: 0 = Idle, 1 = Charge, 2 = Basic Attack, 3 = Signature Ultimate, 4 = Dash
 ]]
 
@@ -35,13 +35,13 @@ export type HeroSpriteInfo = {
 local SpriteConfig = {}
 
 SpriteConfig.CharacterSheets = {
-	Sheet1 = "rbxassetid://132408375932846", -- Row 0: Itadori, Row 1: Sukuna, Row 2: Sasuke, Row 3: Killua
-	Sheet2 = "rbxassetid://131208394857211", -- Row 0: Lelouch, Row 1: Kizaru, Row 2: Goku SSJ3, Row 3: Vegeta
+	Sheet1 = "rbxassetid://77921201547220", -- Row 0: Itadori, Row 1: Sukuna, Row 2: Sasuke, Row 3: Killua
+	Sheet2 = "rbxassetid://137947513969954", -- Row 0: Lelouch, Row 1: Kizaru, Row 2: Goku SSJ3, Row 3: Vegeta
 }
 
 SpriteConfig.VfxSheets = {
-	Sheet1 = "rbxassetid://130353461805912", -- Row 0: Red Cursed, Row 1: Green Wind, Row 2: Purple Chidori, Row 3: Blue Water/Lightning
-	Sheet2 = "rbxassetid://133108425916023", -- Row 0: Dark Purple Geass, Row 1: Sacred Light, Row 2: SSJ Golden Dragon, Row 3: Galick Gun / Purple Crystal
+	Sheet1 = "rbxassetid://116703583720020", -- Row 0: Red Cursed, Row 1: Green Wind, Row 2: Purple Chidori, Row 3: Blue Water/Lightning
+	Sheet2 = "rbxassetid://77456644629224", -- Row 0: Dark Purple Geass, Row 1: Sacred Light, Row 2: SSJ Golden Dragon, Row 3: Galick Gun / Purple Crystal
 }
 
 SpriteConfig.MasterSheetId = SpriteConfig.CharacterSheets.Sheet1
