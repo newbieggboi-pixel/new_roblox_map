@@ -1,11 +1,11 @@
 --!strict
 --[[
 	ReplicatedStorage/Modules/SpriteConfig.lua
-	4x5 Pixel Art Sprite & VFX Sheet Configuration (1536x1024 · Cell Size 307x256)
-	- Character Sheet 1 (rbxassetid://77921201547220): Row 0 Itadori, Row 1 Sukuna, Row 2 Sasuke, Row 3 Killua
-	- VFX Sheet 1       (rbxassetid://116703583720020): Row 0 Red Cursed, Row 1 Green Wind/Cleave, Row 2 Purple Chidori, Row 3 Blue Water/Lightning
-	- Character Sheet 2 (rbxassetid://137947513969954): Row 0 Lelouch, Row 1 Kizaru, Row 2 Goku SSJ3, Row 3 Vegeta
-	- VFX Sheet 2       (rbxassetid://77456644629224): Row 0 Dark Purple Geass, Row 1 Sacred Light, Row 2 SSJ Golden Dragon, Row 3 Galick Gun / Purple Crystal
+	4x5 Transparent Pixel Art Sprite & VFX Sheet Configuration (1024x683 · Cell Size 205x171)
+	- Character Sheet 1 (rbxassetid://113250646769148): Row 0 Itadori, Row 1 Sukuna, Row 2 Sasuke, Row 3 Killua
+	- VFX Sheet 1       (rbxassetid://93238577646060):  Row 0 Red Cursed, Row 1 Green Wind/Cleave, Row 2 Purple Chidori, Row 3 Blue Water/Lightning
+	- Character Sheet 2 (rbxassetid://119851729079542): Row 0 Lelouch, Row 1 Kizaru, Row 2 Goku SSJ3, Row 3 Vegeta
+	- VFX Sheet 2       (rbxassetid://88026585436597):  Row 0 Dark Purple Geass, Row 1 Sacred Light, Row 2 SSJ Golden Dragon, Row 3 Galick Gun / Purple Crystal
 	- Columns: 0 = Idle, 1 = Charge, 2 = Basic Attack, 3 = Signature Ultimate, 4 = Dash
 ]]
 
@@ -35,23 +35,23 @@ export type HeroSpriteInfo = {
 local SpriteConfig = {}
 
 SpriteConfig.CharacterSheets = {
-	Sheet1 = "rbxassetid://77921201547220", -- Row 0: Itadori, Row 1: Sukuna, Row 2: Sasuke, Row 3: Killua
-	Sheet2 = "rbxassetid://137947513969954", -- Row 0: Lelouch, Row 1: Kizaru, Row 2: Goku SSJ3, Row 3: Vegeta
+	Sheet1 = "rbxassetid://113250646769148", -- Row 0: Itadori, Row 1: Sukuna, Row 2: Sasuke, Row 3: Killua
+	Sheet2 = "rbxassetid://119851729079542", -- Row 0: Lelouch, Row 1: Kizaru, Row 2: Goku SSJ3, Row 3: Vegeta
 }
 
 SpriteConfig.VfxSheets = {
-	Sheet1 = "rbxassetid://116703583720020", -- Row 0: Red Cursed, Row 1: Green Wind, Row 2: Purple Chidori, Row 3: Blue Water/Lightning
-	Sheet2 = "rbxassetid://77456644629224", -- Row 0: Dark Purple Geass, Row 1: Sacred Light, Row 2: SSJ Golden Dragon, Row 3: Galick Gun / Purple Crystal
+	Sheet1 = "rbxassetid://93238577646060", -- Row 0: Red Cursed, Row 1: Green Wind, Row 2: Purple Chidori, Row 3: Blue Water/Lightning
+	Sheet2 = "rbxassetid://88026585436597", -- Row 0: Dark Purple Geass, Row 1: Sacred Light, Row 2: SSJ Golden Dragon, Row 3: Galick Gun / Purple Crystal
 }
 
 SpriteConfig.MasterSheetId = SpriteConfig.CharacterSheets.Sheet1
 
-SpriteConfig.SheetWidth = 1536
-SpriteConfig.SheetHeight = 1024
+SpriteConfig.SheetWidth = 1024
+SpriteConfig.SheetHeight = 683
 SpriteConfig.StartX = 0
 SpriteConfig.StartY = 0
-SpriteConfig.CellWidth = 307
-SpriteConfig.CellHeight = 256
+SpriteConfig.CellWidth = 205
+SpriteConfig.CellHeight = 171
 SpriteConfig.TotalRows = 4
 SpriteConfig.TotalCols = 5
 
@@ -165,86 +165,5 @@ SpriteConfig.HeroSprites = {
 	ChainsawDevil = PROFILES.Sukuna,
 	OneEyedGhoul = PROFILES.Sukuna,
 	FlameHashira = PROFILES.Sukuna,
-	ShadowAvenger = PROFILES.Sasuke,
-	BlackSwordsman = PROFILES.Sasuke,
-	GodspeedAssassin = PROFILES.Killua,
-	GreenSparkHero = PROFILES.Killua,
-	SlimeMonarch = PROFILES.Killua,
-	ShadowMonarch = PROFILES.Lelouch,
-	BlindfoldedSorcerer = PROFILES.Lelouch,
-	ThreeBladeSwordsman = PROFILES.Kizaru,
-	GoldenWarrior = PROFILES.GokuSSJ3,
-	AntiMagicKnight = PROFILES.Vegeta,
-} :: { [string]: HeroSpriteInfo }
-
-SpriteConfig.HeroRows = {} :: { [string]: number }
-for heroId, info in pairs(SpriteConfig.HeroSprites) do
-	SpriteConfig.HeroRows[heroId] = info.Row
-end
-
-function SpriteConfig.GetHeroSpriteInfo(heroId: string?, fallbackRow: number?, fallbackSheet: string?): HeroSpriteInfo
-	if heroId and SpriteConfig.HeroSprites[heroId] then
-		return SpriteConfig.HeroSprites[heroId]
-	end
-	local row = math.floor(math.max(0, fallbackRow or 0)) % SpriteConfig.TotalRows
-	local useSheet2 = (fallbackSheet == SpriteConfig.CharacterSheets.Sheet2)
-	if useSheet2 then
-		local order: { CharacterSkillProfile } = { "Lelouch", "Kizaru", "GokuSSJ3", "Vegeta" }
-		return PROFILES[order[row + 1] or "Lelouch"]
-	end
-	local order1: { CharacterSkillProfile } = { "Itadori", "Sukuna", "Sasuke", "Killua" }
-	return PROFILES[order1[row + 1] or "Itadori"]
-end
-
-function SpriteConfig.GetFrameRect(row: number, col: number, facing: FacingDirection?): (Vector2, Vector2)
-	local clampedRow = math.floor(math.max(0, row)) % SpriteConfig.TotalRows
-	local clampedCol = math.clamp(math.floor(col), 0, SpriteConfig.TotalCols - 1)
-	local offsetX = SpriteConfig.StartX + (clampedCol * SpriteConfig.CellWidth)
-	local offsetY = SpriteConfig.StartY + (clampedRow * SpriteConfig.CellHeight)
-
-	if facing == "left" then
-		return Vector2.new(offsetX + SpriteConfig.CellWidth, offsetY), Vector2.new(-SpriteConfig.CellWidth, SpriteConfig.CellHeight)
-	end
-	return Vector2.new(offsetX, offsetY), Vector2.new(SpriteConfig.CellWidth, SpriteConfig.CellHeight)
-end
-
-function SpriteConfig.ApplyToImageLabel(
-	imageLabel: ImageLabel,
-	row: number,
-	col: number,
-	facing: FacingDirection?,
-	sheetId: string?
-)
-	local rectOffset, rectSize = SpriteConfig.GetFrameRect(row, col, facing)
-	imageLabel.BackgroundTransparency = 1
-	imageLabel.BorderSizePixel = 0
-	imageLabel.Image = sheetId or SpriteConfig.MasterSheetId
-	imageLabel.ResampleMode = Enum.ResamplerMode.Pixelated
-	imageLabel.ScaleType = Enum.ScaleType.Fit
-	imageLabel.ImageRectOffset = rectOffset
-	imageLabel.ImageRectSize = rectSize
-end
-
-function SpriteConfig.ApplyHeroFrame(imageLabel: ImageLabel, heroId: string, col: number?, facing: FacingDirection?)
-	local info = SpriteConfig.GetHeroSpriteInfo(heroId)
-	SpriteConfig.ApplyToImageLabel(imageLabel, info.Row, col or SpriteConfig.Columns.IDLE, facing or "right", info.CharacterSheet)
-end
-
-function SpriteConfig.ApplyVfxFrame(
-	imageLabel: ImageLabel,
-	vfxSheetId: string,
-	vfxRow: number,
-	col: number,
-	facing: FacingDirection?
-)
-	local rectOffset, rectSize = SpriteConfig.GetFrameRect(vfxRow, col, facing)
-	imageLabel.BackgroundTransparency = 1
-	imageLabel.BorderSizePixel = 0
-	imageLabel.Image = vfxSheetId
-	imageLabel.ResampleMode = Enum.ResamplerMode.Pixelated
-	imageLabel.ScaleType = Enum.ScaleType.Fit
-	imageLabel.ImageRectOffset = rectOffset
-	imageLabel.ImageRectSize = rectSize
-end
-
-return SpriteConfig
+	ShadowAvenger = PROFILES.Sas
+	
