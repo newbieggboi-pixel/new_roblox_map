@@ -56,9 +56,9 @@ local SIDE_BARS_SHEET_ID = "rbxassetid://99904253129859" -- Blue/red side bar as
 local PROFILE_BAR_SHEET_ID = "rbxassetid://113315725750779" -- Profile frame asset
 local MAGIC_CIRCLE_SHEET_ID = "rbxassetid://79896817137602" -- 3-layer Arcane Magic Circle sheet
 local SUMMON_ASSETS = {
-	SUMMON_FLIPBOOK_SHEET_ID = "rbxassetid://75516279521747", -- 4x6 square VFX flipbook (1024x1024)
-	SUMMON_CARD_FRAMES_ID = "rbxassetid://104057615686565", -- 4-rarity card frames (Blue R, Purple SR, Gold SSR, Rainbow UR)
-	SUMMON_SPRITE_ATLAS_ID = "rbxassetid://74496338463168", -- 4x5 character/skill fallback atlas
+	SUMMON_FLIPBOOK_SHEET_ID = "rbxassetid://90573468102024", -- 4x6 square VFX flipbook (1024x1024)
+	SUMMON_CARD_FRAMES_ID = "rbxassetid://100404126983887", -- 4-rarity card frames (Blue R, Purple SR, Gold SSR, Rainbow UR)
+	SUMMON_SPRITE_ATLAS_ID = "rbxassetid://88021660492443", -- 4x5 character/skill fallback atlas
 	ATLAS_FALLBACK_ROW_BY_RARITY = { UR = 0, SR = 1, SSR = 2, R = 3 },
 }
 
